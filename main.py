@@ -166,7 +166,7 @@ class GameRoot(FloatLayout):
         grid = LOCATIONS[self.cur_loc]["map"]
         for cx, cy in [(nx, ny), (nx+self.psize, ny), (nx, ny+self.psize), (nx+self.psize, ny+self.psize)]:
             c = int(cx // 40)
-            map_row = 11 - int(cy // 40)  # Карта рисуется сверху вниз, координаты игрока — снизу вверх.
+            map_row = int(cy // 40) # Карта рисуется сверху вниз, координаты игрока — снизу вверх.
             if 0 <= map_row < 12 and 0 <= c < 20 and grid[map_row][c] in ("1", "4", "5", "6"):
                 return False
         return True
@@ -195,7 +195,7 @@ class GameRoot(FloatLayout):
             return
 
         c = int((self.px + 14) // 40)
-        map_row = 11 - int((self.py + 14) // 40)
+        map_row = int((self.py + 14) // 40)
         if not (0 <= map_row < 12 and 0 <= c < 20): return
         tile = LOCATIONS[self.cur_loc]["map"][map_row][c]
         if tile == "7":
