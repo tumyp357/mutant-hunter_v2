@@ -11,7 +11,6 @@ fullscreen = 1
 android.permissions = WRITE_EXTERNAL_STORAGE,READ_EXTERNAL_STORAGE
 android.archs = arm64-v8a
 android.api = 33
-android.sdk_path = /usr/local/lib/android/sdk
 android.skip_update = True
 android.build_tools_version = 33.0.2
 android.minapi = 21
